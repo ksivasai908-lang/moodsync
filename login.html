@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodSync – Mental Wellness Companion for Students</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f9ff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #7ec8e3, #a7d8de);
+      color: white;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #003049;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(126, 200, 227, 0.7), rgba(167, 216, 222, 0.7)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      border: none;
+      background: #003049;
+      color: white;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #005f73;
+    }
+
+    section {
+      padding: 60px 50px;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #005f73;
+      font-size: 32px;
+    }
+
+    .about, .tips, .selfcare, .dashboard {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .mood-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .mood-card:hover {
+      transform: translateY(-5px);
+      background: #dff6ff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .dashboard-box {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .progress {
+      background: white;
+      width: 250px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .progress-bar {
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 20px;
+      background: #7ec8e3;
+      width: 75%;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #005f73;
+      color: white;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .login-container button:hover {
+      background: #003049;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #7ec8e3;
+      color: white;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #005f73;
+    }
+
+    footer {
+      background: #003049;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MoodSync</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mood">Mood Tracker</a></li>
+        <li><a href="#tips">Study Tips</a></li>
+        <li><a href="#selfcare">Self-Care</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Track Your Mood, Balance Your Mind, Improve Your Day</h2>
+    <p>
+      MoodSync is a mental wellness companion designed especially for students to
+      support emotional wellbeing, study productivity, and healthy daily habits.
+    </p>
+    <button onclick="document.getElementById('mood').scrollIntoView({behavior:'smooth'})">
+      Get Started
+    </button>
+  </section>
+
+  <section id="about">
+    <h2>About MoodSync</h2>
+    <div class="about">
+      <p>
+        MoodSync is a student-focused platform created to promote mental wellness,
+        emotional awareness, and better academic balance.
+      </p>
+    </div>
+  </section>
+
+  <section id="mood">
+    <h2>Daily Mood Tracker</h2>
+    <div class="mood-options">
+      <div class="mood-card">😊 Happy</div>
+      <div class="mood-card">😴 Tired</div>
+      <div class="mood-card">😟 Stressed</div>
+      <div class="mood-card">💪 Motivated</div>
+      <div class="mood-card">😰 Anxious</div>
+      <div class="mood-card">😌 Calm</div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>Study & Productivity Tips</h2>
+    <div class="cards">
+      <div class="card"><h3>Time Management</h3><p>Use a study planner and divide tasks into smaller goals.</p></div>
+      <div class="card"><h3>Stay Focused</h3><p>Follow the Pomodoro technique to improve concentration.</p></div>
+      <div class="card"><h3>Take Breaks</h3><p>Short breaks improve memory and reduce burnout.</p></div>
+    </div>
+  </section>
+
+  <section id="selfcare">
+    <h2>Self-Care Activities</h2>
+    <div class="cards">
+      <div class="card"><h3>Breathing Exercise</h3><p>Take 5 minutes to relax and focus on your breathing.</p></div>
+      <div class="card"><h3>Hydration Reminder</h3><p>Drink enough water throughout the day.</p></div>
+      <div class="card"><h3>Digital Detox</h3><p>Reduce screen time before sleep.</p></div>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <h2>Weekly Progress Dashboard</h2>
+    <div class="dashboard-box">
+      <div class="progress"><h3>Mood Stability</h3><div class="progress-bar"><div class="progress-fill" style="width: 80%;">80%</div></div></div>
+      <div class="progress"><h3>Study Productivity</h3><div class="progress-bar"><div class="progress-fill" style="width: 70%;">70%</div></div></div>
+      <div class="progress"><h3>Healthy Habits</h3><div class="progress-bar"><div class="progress-fill" style="width: 85%;">85%</div></div></div>
+    </div>
+  </section>
+
+  <section id="login">
+    <h2>Student Login</h2>
+    <div class="login-container">
+      <form>
+        <input type="email" placeholder="Enter your email" required />
+        <input type="password" placeholder="Enter your password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact & Support</h2>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="5" placeholder="Write your message here..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MoodSync – Mental Wellness Companion for Students</p>
+  </footer>
+
+</body>
+</html>
